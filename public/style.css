@@ -1,7 +1,276 @@
-h1{
-    color: maroon;
+/* ===== Funny & Minimal Quora Posts Styling ===== */
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.post{
-    background-color: blanchedalmond;
+body {
+  font-family: 'Comic Neue', cursive, sans-serif;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  color: #333;
+
+  /* Doodle pattern background */
+  background-color: #fdf6ec;
+  background-image:
+    /* Layer 1: soft gradient overlay */
+    linear-gradient(135deg, rgba(255,236,210,0.5) 0%, rgba(252,182,159,0.3) 50%, rgba(255,154,158,0.3) 100%),
+    /* Layer 2: doodle pattern (repeating SVG) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cg fill='none' stroke='%23e0c6a8' stroke-width='1.5' stroke-linecap='round' opacity='0.45'%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3Ccircle cx='30' cy='30' r='6'/%3E%3Cpath d='M80 15 Q90 5 100 15 Q110 25 120 15'/%3E%3Cpath d='M200 20 l5-15 l5 15 l-10-10 l10 0 Z'/%3E%3Cpath d='M260 30 Q265 20 270 30 Q265 40 260 30Z'/%3E%3Cpath d='M20 100 Q30 80 40 100' /%3E%3Cpath d='M45 95 l15 0' /%3E%3Cpath d='M45 100 l15 0' /%3E%3Crect x='130' y='80' width='20' height='20' rx='4'/%3E%3Cpath d='M135 90 l4 4 l8-8'/%3E%3Cpath d='M220 80 Q230 70 240 80 L230 100 L220 80Z'/%3E%3Ccircle cx='280' cy='100' r='3'/%3E%3Ccircle cx='270' cy='110' r='3'/%3E%3Ccircle cx='290' cy='110' r='3'/%3E%3Cpath d='M30 180 C30 160 60 160 60 180 C60 200 30 210 30 210 C30 210 60 200 60 180'/%3E%3Cpath d='M120 170 l20 0 M130 160 l0 20'/%3E%3Cpath d='M200 170 Q210 150 220 170 Q230 190 240 170'/%3E%3Cpath d='M270 170 l8 15 l8-15'/%3E%3Cpath d='M50 250 l0-20 l15 10 l-15 10z'/%3E%3Ccircle cx='150' cy='250' r='15'/%3E%3Cpath d='M143 250 l5 5 l9-10'/%3E%3Cpath d='M220 240 Q235 230 250 240 Q235 260 220 240Z'/%3E%3Cpath d='M230 240 Q235 235 240 240 Q235 250 230 240Z'/%3E%3Cpath d='M270 240 l5-8 l5 8 l-8-5 l8 0z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, 300px 300px;
+  background-repeat: repeat;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* ===== Main Title ===== */
+h1 {
+  font-size: 2.5rem;
+  text-align: center;
+  color: #d63384;
+  text-shadow: 2px 2px 0px #ffb6c1;
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 1rem;
+  color: #888;
+  margin-bottom: 2rem;
+  font-style: italic;
+}
+
+h2 {
+  font-size: 1.8rem;
+  color: #d63384;
+  text-shadow: 1px 1px 0px #ffb6c1;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* ===== Post Cards ===== */
+.post {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  border-left: 5px solid #d63384;
+  cursor: grab;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post:hover {
+  transform: rotate(-1deg) scale(1.02);
+  box-shadow: 0 8px 25px rgba(214, 51, 132, 0.2);
+}
+
+.post .user {
+  color: #d63384;
+  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
+}
+
+.post .content {
+  color: #555;
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+  font-weight: 400;
+}
+
+/* ===== Actions Row ===== */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* ===== Links / Badges ===== */
+a {
+  text-decoration: none;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  border-radius: 50px;
+  font-family: 'Comic Neue', cursive;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: transform 0.15s ease, background 0.2s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.btn:hover {
+  transform: scale(1.08);
+}
+
+.btn-view {
+  background: #6f42c1;
+  color: #fff;
+}
+
+.btn-view:hover {
+  background: #5a32a3;
+}
+
+.btn-edit {
+  background: #0d6efd;
+  color: #fff;
+}
+
+.btn-edit:hover {
+  background: #0b5ed7;
+}
+
+.btn-delete {
+  background: #dc3545;
+  color: #fff;
+}
+
+.btn-delete:hover {
+  background: #bb2d3b;
+}
+
+.btn-create {
+  background: linear-gradient(135deg, #d63384, #ff6b9d);
+  color: #fff;
+  font-size: 1rem;
+  padding: 0.7rem 1.5rem;
+  display: inline-block;
+  margin-top: 1rem;
+  box-shadow: 0 4px 15px rgba(214, 51, 132, 0.3);
+}
+
+.btn-create:hover {
+  transform: scale(1.05) rotate(1deg);
+  box-shadow: 0 6px 20px rgba(214, 51, 132, 0.4);
+}
+
+.btn-submit {
+  background: linear-gradient(135deg, #20c997, #0dcaf0);
+  color: #fff;
+  font-size: 1rem;
+  padding: 0.65rem 1.8rem;
+  margin-top: 0.5rem;
+}
+
+.btn-submit:hover {
+  background: linear-gradient(135deg, #1aa179, #0bb5d6);
+}
+
+.btn-back {
+  background: #6c757d;
+  color: #fff;
+  font-size: 0.85rem;
+  padding: 0.4rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.btn-back:hover {
+  background: #565e64;
+}
+
+/* ===== Form Styles ===== */
+.form-group {
+  margin-bottom: 1rem;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  font-family: 'Comic Neue', cursive;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  resize: vertical;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: #d63384;
+  box-shadow: 0 0 0 3px rgba(214, 51, 132, 0.15);
+}
+
+textarea {
+  min-height: 120px;
+}
+
+/* ===== Detail Page ===== */
+.detail-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.detail-card .user {
+  color: #d63384;
+  font-size: 1.4rem;
+}
+
+.detail-card .content {
+  color: #555;
+  font-size: 1.1rem;
+  margin: 1rem 0;
+}
+
+.post-id {
+  font-size: 0.75rem;
+  color: #aaa;
+  word-break: break-all;
+}
+
+/* ===== Form Card ===== */
+.form-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== Footer ===== */
+.footer {
+  text-align: center;
+  margin-top: 3rem;
+  padding: 1rem;
+  font-size: 0.85rem;
+  color: #999;
+}
+
+.footer .joke {
+  margin-top: 0.5rem;
+  font-style: italic;
+  color: #bbb;
+}
+
+/* ===== Wiggle Animation ===== */
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(2deg); }
+  75% { transform: rotate(-2deg); }
+}
+
+.post:active {
+  animation: wiggle 0.3s ease;
+}
+
+/* ===== Delete form inline ===== */
+.actions form {
+  display: inline;
+  margin: 0;
 }

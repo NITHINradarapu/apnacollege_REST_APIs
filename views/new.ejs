@@ -3,13 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create New Post</title>
+    <title>✍️ Drop Your Wisdom</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <form action="/posts" method="post">
-        <input type="text" placeholder="enter your username" name="username"> <br><br>
-        <textarea name="content" placeholder="write your post"></textarea> <br><br>
-        <button type="submit">Submit</button>
-    </form>
+    <div class="container">
+        <a href="/posts" class="btn btn-back">← Back to safety</a>
+        <h2>✍️ Drop Your Wisdom</h2>
+        <div class="form-card">
+            <form action="/posts" method="post">
+                <div class="form-group">
+                    <input type="text" placeholder="your alter ego name... 🦸" name="username">
+                </div>
+                <div class="form-group">
+                    <textarea name="content" placeholder="say something legendary... 🎤"></textarea>
+                </div>
+                <button type="submit" class="btn btn-submit">🚀 Post It!</button>
+            </form>
+        </div>
+
+        <div class="footer">
+            <p class="joke">"With great posts comes great responsibility." — Uncle Dev</p>
+        </div>
+    </div>
 </body>
 </html>

@@ -3,15 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Show posts in detail</title>
-    <link rel="stylesheet" href="/style.css"/>
+    <title>🔍 Post Deep Dive</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <h2>Here is your post in detail</h2>
-    <p>Post id : <%= post.id %></p>
-    <div class="post">
-        <h3 class="user">@<%= post.username %></h3>
-        <h4><%= post.content %></h4>
+    <div class="container">
+        <a href="/posts" class="btn btn-back">← Back to the chaos</a>
+        <h2>🔍 Post Deep Dive</h2>
+        <div class="detail-card">
+            <h3 class="user">@<%= post.username %></h3>
+            <p class="content"><%= post.content %></p>
+            <p class="post-id">🆔 <%= post.id %></p>
+        </div>
+
+        <div class="footer">
+            <p class="joke">"This post has been viewed by exactly 1 person. You. Congrats. 🏆"</p>
+        </div>
     </div>
 </body>
 </html>

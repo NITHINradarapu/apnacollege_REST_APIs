@@ -3,15 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit</title>
+    <title>✏️ Fix Your Masterpiece</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <h2>Edit your post</h2>
-    <p>post id : <%= post.id %> </p>
-    <p>post username : <%= post.username %></p>
-    <form method="post" action="/posts/<%=post.id%>?_method=PATCH">
-        <textarea name="content" id=""> <%= post.content %></textarea>
-        <button>Submit</button>
-    </form>
+    <div class="container">
+        <a href="/posts" class="btn btn-back">← Abort mission</a>
+        <h2>✏️ Fix Your Masterpiece</h2>
+        <div class="form-card">
+            <p class="post-id" style="margin-bottom: 0.5rem;">🆔 <%= post.id %></p>
+            <p style="margin-bottom: 1rem; color: #d63384; font-weight: 700;">@<%= post.username %></p>
+            <form method="post" action="/posts/<%= post.id %>?_method=PATCH">
+                <div class="form-group">
+                    <textarea name="content"><%= post.content %></textarea>
+                </div>
+                <button class="btn btn-submit">💾 Save Changes</button>
+            </form>
+        </div>
+
+        <div class="footer">
+            <p class="joke">"Editing is just admitting your first draft had 'character.'" 😅</p>
+        </div>
+    </div>
 </body>
 </html>
